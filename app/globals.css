@@ -1,26 +1,96 @@
-@import "tailwindcss";
+/* Webflow styles sit in the lowest layer so the Tailwind-built button wins over them. */
+@layer webflow, theme, utilities;
+@import "./webflow.css" layer(webflow);
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+/*
+ * Tailwind only styles the button. Its utilities carry a `tw:` prefix so they can never
+ * match Webflow class names such as `text-white` (which would override Webflow, being a higher layer).
+ */
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/Cta.tsx";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* From the Webflow page's custom code (the motion itself is in components/Marquee.tsx) */
+.image-item { flex: 0 0 auto; }
+.marquee-track { will-change: transform; }
+
+/* Wistia placeholder until the player loads (same as the Webflow embed) */
+wistia-player[media-id="hwqx2600zx"]:not(:defined) {
+  background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/hwqx2600zx/swatch");
+  display: block;
+  filter: blur(5px);
+  padding-top: 56.67%;
+}
+wistia-player[media-id="wc42bbklwe"]:not(:defined) {
+  background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/wc42bbklwe/swatch");
+  display: block;
+  filter: blur(5px);
+  padding-top: 74.17%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.nav-overlay-open { display: block; }
+.burger { display: block; fill: none; stroke: #000; stroke-width: 2; }
+
+/* ---------- Changes on top of the Webflow design ---------- */
+
+/* Hero: chips line up with the top of the video instead of the column being centred */
+@media (min-width: 480px) {
+  .div-block-301 { justify-content: flex-start; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.cta-section { margin-top: 24px; }
+
+/* FAQ: one grid so left and right cards line up; an odd last card sits centred */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+  max-width: 1016px;
+  margin: 30px auto 0;
+}
+.faq-grid > .toggle-main { margin-bottom: 0; }
+.faq-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 8px);
+}
+/* Reserve two lines per question so every closed card is the same height */
+.faq-grid .qa-text-main { min-height: 2.8em; display: flex; align-items: center; }
+.faq-answer { overflow: hidden; }
+@media (min-width: 1440px) {
+  .faq-grid { max-width: 1216px; }
+}
+@media (max-width: 767px) {
+  .faq-grid { grid-template-columns: 1fr; gap: 10px; }
+  .faq-grid > :last-child:nth-child(odd) { width: 100%; }
+  .faq-grid .qa-text-main { min-height: 0; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The decorative house outlines in the CTA section stick out past the right edge on phones. */
+.section-52 { overflow-x: clip; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 479px) {
+  /* Lodge header was right-aligned; left-align it like the neighbouring sections */
+  .div-block-317 { align-items: flex-start; }
+  .div-block-317 .heading-68,
+  .div-block-317 .text-block-122,
+  .div-block-317 .text-block-120 { text-align: left; width: auto; }
+
+  /* Tabs: one swipeable row instead of four stacked pills */
+  .tabs-menu { flex-flow: row; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .tabs-menu::-webkit-scrollbar { display: none; }
+  .tabs-menu .w-tab-link { flex: 0 0 auto; white-space: nowrap; padding: 8px 16px; font-size: 14px; }
+
+  /* Perk cards: drop the fixed height that left a big gap */
+  .div-block-729 { height: auto; padding: 24px 0 28px; }
+
+  /* FAQ: tighter cards */
+  .faq-grid .toggle-main.second { padding: 4px 16px; }
+  .faq-grid .drodpwdown-toggle-main { padding: 14px 0; grid-column-gap: 16px; }
+  .faq-grid .toggle-icon.maharajafaq { width: 36px; height: 36px; }
+  .faq-grid .qa-text-main.font.faq.second { font-size: 15px; line-height: 22px; font-weight: 600; }
+  .faq-grid .paragraph-13 { font-size: 14px; line-height: 22px; }
+
+  .cta-section { margin-top: 10px; }
 }
