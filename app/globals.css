@@ -32,9 +32,10 @@ wistia-player[media-id="wc42bbklwe"]:not(:defined) {
 
 /* ---------- Changes on top of the Webflow design ---------- */
 
-/* Sticky navbar; anchor jumps stop below it instead of underneath */
-.section-35 { position: sticky; top: 0; z-index: 1001; background-color: #fff; }
-html { scroll-padding-top: 72px; } /* nav is ~57px tall */
+/* Navbar + deadline stick together; anchor jumps stop below them (nav 57px + deadline 52px) */
+.sticky-header { position: sticky; top: 0; z-index: 1001; }
+.section-35 { background-color: #fff; }
+html { scroll-padding-top: 120px; }
 
 /* Hero: chips line up with the top of the video instead of the column being centred */
 @media (min-width: 480px) {

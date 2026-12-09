@@ -39,8 +39,10 @@ export default function Home() {
   return (
     <>
 
-    <Nav />
-    <Countdown deadline={DEADLINE} />
+    <div className="sticky-header">
+      <Nav />
+      <Countdown deadline={DEADLINE} />
+    </div>
     <section className="section-37">
       <div className="w-layout-blockcontainer container-47 w-container">
         <div className="div-block-281">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { animate, AnimatePresence, motion } from "motion/react";
 import { Cta } from "./Cta";
 
 const LOGO = "https://cdn.prod.website-files.com/68906c2eb26f26166bc996df/69450ef0b411be1667e23f93_e37f652c415cc82f5ccbe8f809e3430c3b8a5801";
@@ -15,10 +15,53 @@ const links = [
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+// Document position from layout (offsetTop), so the Reveal slide-in transform doesn't skew it.
+function docTop(el: HTMLElement) {
+  let y = 0;
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+  return y;
+}
+
+/** Smooth-scroll to an in-page anchor with motion, stopping just below the sticky header. */
+function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  const target = href === "#" ? null : document.querySelector<HTMLElement>(href);
+  if (href !== "#" && !target) return;
+  e.preventDefault();
+  history.pushState(null, "", href === "#" ? location.pathname : href);
+
+  // Re-measured every frame: lazy images above the target load mid-scroll and push it down.
+  const dest = () => {
+    const header = document.querySelector<HTMLElement>(".sticky-header")?.offsetHeight ?? 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.min(max, target ? docTop(target) - header - 12 : 0);
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return window.scrollTo(0, dest());
+
+  const from = window.scrollY;
+  const anim = animate(0, 1, {
+    duration: 1,
+    ease: [0.65, 0, 0.35, 1],
+    onUpdate: (p) => window.scrollTo(0, from + (dest() - from) * p),
+  });
+  // Let the user take over: any wheel or touch cancels the glide.
+  const stop = () => anim.stop();
+  window.addEventListener("wheel", stop, { once: true, passive: true });
+  window.addEventListener("touchstart", stop, { once: true, passive: true });
+}
+
 function Links({ onPick }: { onPick?: () => void }) {
   return links.map(([label, href]) => (
     <div key={label} className="menu-item _01">
-      <a href={href} onClick={onPick} className="nav-link-3 w-nav-link">{label}</a>
+      <a
+        href={href}
+        onClick={(e) => {
+          onPick?.();
+          scrollToHash(e, href);
+        }}
+        className="nav-link-3 w-nav-link"
+      >
+        {label}
+      </a>
     </div>
   ));
 }
