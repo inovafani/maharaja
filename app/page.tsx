@@ -655,7 +655,7 @@ export default function Home() {
         </div>
       </Reveal>
     </section>
-    <section className="section-87">
+    <section id="investment" className="section-87">
       <Reveal className="w-layout-blockcontainer container-103 w-container">
         <div className="div-block-611">
           <h2 className="heading-129">Predictable upside through milestones</h2>

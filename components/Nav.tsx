@@ -9,7 +9,7 @@ const LOGO = "https://cdn.prod.website-files.com/68906c2eb26f26166bc996df/69450e
 const links = [
   ["About", "#"],
   ["The Island", "#the-island"],
-  ["Investment", "#"],
+  ["Investment", "#investment"],
   ["FAQs", "#FAQ"],
 ];
 
